@@ -1,6 +1,6 @@
 const { default: makeWASocket, useMultiFileAuthState, fetchLatestBaileysVersion, Browsers, downloadContentFromMessage } = require("@whiskeysockets/baileys")
 
-if(!sock.authState.creds.registered && process.env.PHONE_NUMBER){
+if(!state.creds.registered && process.env.PHONE_NUMBER){
   setTimeout(async()=>{
     try{
       let num = process.env.PHONE_NUMBER.replace(/[^0-9]/g,'')
@@ -29,7 +29,7 @@ const { version } = await fetchLatestBaileysVersion()
 const { state, saveCreds } = await useMultiFileAuthState("auth")
 const sock = makeWASocket({ version, auth: state, logger: pino({ level:"silent" }), browser: Browsers.macOS("Desktop") })
 
-if(!sock.authState.creds.registered && process.env.PHONE_NUMBER){
+if(!state.creds.registered && process.env.PHONE_NUMBER){
   setTimeout(async()=>{
     try{
       let num = process.env.PHONE_NUMBER.replace(/[^0-9]/g,'')
