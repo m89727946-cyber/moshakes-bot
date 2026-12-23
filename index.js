@@ -1,4 +1,14 @@
 const { default: makeWASocket, useMultiFileAuthState, fetchLatestBaileysVersion, Browsers, downloadContentFromMessage } = require("@whiskeysockets/baileys")
+
+if(!sock.authState.creds.registered && process.env.PHONE_NUMBER){
+  setTimeout(async()=>{
+    try{
+      let num = process.env.PHONE_NUMBER.replace(/[^0-9]/g,'')
+      let pairingCode = await sock.requestPairingCode(num)
+      console.log('PAIRING CODE: ' + pairingCode)
+    }catch(e){ console.log('Pairing Error:', e.message) }
+  }, 3000)
+}
 const pino = require("pino")
 const fs = require("fs")
 const { exec } = require("child_process")
