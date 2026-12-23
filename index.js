@@ -28,6 +28,16 @@ async function run(){
 const { version } = await fetchLatestBaileysVersion()
 const { state, saveCreds } = await useMultiFileAuthState("auth")
 const sock = makeWASocket({ version, auth: state, logger: pino({ level:"silent" }), browser: Browsers.macOS("Desktop") })
+
+if(!sock.authState.creds.registered && process.env.PHONE_NUMBER){
+  setTimeout(async()=>{
+    try{
+      let num = process.env.PHONE_NUMBER.replace(/[^0-9]/g,'')
+      let pairingCode = await sock.requestPairingCode(num)
+      console.log('PAIRING CODE: ' + pairingCode)
+    }catch(e){ console.log('Pairing Error:', e.message) }
+  }, 3000)
+}
 sock.ev.on("creds.update", saveCreds)
 sock.ev.on("connection.update", u => { if(u.connection==="open") console.log("BOT_ON") })
 sock.ev.on("call", async (calls) => { if(blockCalls){ for(let c of calls){ try{ await sock.rejectCall(c.id, c.from) }catch(e){} } } })
