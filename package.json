@@ -1,16 +1,10 @@
 {
-  "name": "bot",
+  "name": "moshakes-bot",
   "version": "1.0.0",
-  "description": "",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node index.js"
-  },
-  "keywords": [],
-  "type": "commonjs",
+  "scripts": { "start": "node index.js" },
   "dependencies": {
-    "@whiskeysockets/baileys": "^7.3.0",
-    "pino": "^10.4.0"
+    "@whiskeysockets/baileys": "^6.7.0",
+    "pino": "^9.0.0"
   }
 }
